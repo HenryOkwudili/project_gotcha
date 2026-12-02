@@ -1,0 +1,36 @@
+# Reference implementation (local only)
+reference/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Uploaded payroll files (personal data)
+uploads/
+*.upload.csv
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
