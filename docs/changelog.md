@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this project and its documentation. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow phases until the first release: `0.<phase>.<n>`.
+
+**How to update:**
+
+- Add your change under **[Unreleased]** in the right group: Added, Changed, Deprecated, Removed, Fixed, Security, Docs.
+- One line per change. Name the requirement or decision IDs, e.g. "Added payout preview endpoint (FR-030)."
+- When a phase is done, rename [Unreleased] to the phase version with the date and start a new [Unreleased].
+- Never edit past entries; add a correcting entry instead.
+
+## [Unreleased]
+
+## [0.1.1] - 2026-12-02
+
+### Docs
+- Bootstrapped `docs/` from analysis of `reference/ghostbuster/`:
+  - BRD.md and generated BRD.pdf;
+  - requirements.csv (84 requirements: 13 BR, 40 FR, 20 NFR, 11 DATA);
+  - implementation_plan.md (supersedes the approved plan file kept outside the repo);
+  - decisions.md (DEC-001–DEC-022);
+  - Gap_analysis.md (GAP-001–GAP-025);
+  - QA_Log.md (QA-001–QA-025);
+  - risk_register.md (RISK-001–RISK-017);
+  - open_questions.md (Q-001–Q-020);
+  - architecture.md, data_model.md, detection_rules.md (DR-001–DR-018), glossary.md, test_plan.md, progress.md, README.md.
+- Added root `CLAUDE.md` with session rules for AI assistants.
+- Added `scripts/build_brd_pdf.py` to regenerate `docs/BRD.pdf` from `docs/BRD.md`.
+
+## [0.1.0] - 2026-12-02
+
+### Added
+- Repository skeleton, `.gitignore`, backend settings with safe defaults, FastAPI shell with request logging, error handler with `error_id` and `/api/health` (P1, PRO-5, commit c4f5637).
+- `supabase/migrations/0001_init.sql`: all tables, RLS lockdown, append-only `audit_log`, `claim_upload()` (NFR-002, NFR-005).
+- `scripts/check_jwt_mode.py` (DEC-008).
+
+### Security
+- CORS limited to `ALLOWED_ORIGINS`; `MOCK_SQUAD` defaults to true (NFR-001, NFR-006).

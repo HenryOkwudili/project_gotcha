@@ -1,0 +1,95 @@
+# Progress
+
+**Last updated:** 2026-12-02 by Claude (documentation bootstrap)
+**Overall status:** 🟡 P1 code committed, unverified; P2 next
+**Current phase:** P1 sign-off (run tests, apply migration), then P2 Detection core
+
+> Update this file at the end of every working session. Tick boxes, move the "Current focus" line, add blockers. Keep it short; history goes in `changelog.md`.
+
+## Milestones
+
+| Phase | Name | Linear | Status | Done on |
+|---|---|---|---|---|
+| P0 | Documentation bootstrap | – | ✅ Done | 2026-12-02 |
+| P1 | Foundation: skeleton, schema, backend shell | PRO-5 | 🟡 Code committed (c4f5637), verification pending | |
+| P2 | Detection core | PRO-6 | ⬜ Not started | |
+| P3 | Ingestion, jobs and API | PRO-7 | ⬜ Not started | |
+| P4 | Frontend core | PRO-8 | ⬜ Not started | |
+| P5 | Reviews and network graph | PRO-9 | ⬜ Not started | |
+| P6 | Payouts | PRO-10 | ⬜ Not started (needs Q-004) | |
+| P7 | Deployment and CI | PRO-11 | ⬜ Not started | |
+| P8 | Extended data and rules (Proposed) | – | ⬜ Not approved (needs Q-003, DEC-017) | |
+| P9 | Pilot readiness (Proposed) | – | ⬜ Not approved (needs Q-008, Q-009) | |
+
+Legend: ✅ done · 🟡 in progress · ⬜ not started · 🔴 blocked
+
+## Current focus
+
+- Close P1: decide the Python version (Q-014 / DEC-021), install dependencies, run `backend/tests` (QA-021), apply the migration to a Supabase project and check RLS and audit_log (QA-022), and run `scripts/check_jwt_mode.py`.
+- Founders: answer the "Answer first" questions in `open_questions.md`.
+
+## Blockers
+
+| Blocker | Blocks | Owner |
+|---|---|---|
+| Step-1 tests not run; venv has no dependencies (Python 3.9) | P1 sign-off | Tech lead |
+| No Supabase project confirmed for the migration | P1 sign-off (QA-022) | Tech lead |
+| Q-004 (move money or not?) | P6 scope | Founders |
+
+## Checklist by phase
+
+### P0 Documentation bootstrap
+- [x] Analyse `reference/` (code, configs, schema, sample data profile)
+- [x] BRD.md + BRD.pdf, requirements.csv, implementation_plan.md, decisions.md
+- [x] Gap_analysis.md, QA_Log.md, risk_register.md, open_questions.md
+- [x] architecture.md, data_model.md, detection_rules.md, glossary.md, test_plan.md
+- [x] docs/README.md, root CLAUDE.md, changelog.md
+
+### P1 Foundation (PRO-5)
+- [x] Repo skeleton, `.gitignore`
+- [x] `supabase/migrations/0001_init.sql` (all tables, RLS lockdown, append-only audit_log, claim_upload)
+- [x] Settings with safe defaults; FastAPI shell; health check
+- [x] `scripts/check_jwt_mode.py`
+- [ ] Decide Python version (Q-014)
+- [ ] Tests pass (QA-021)
+- [ ] Migration applied and verified (QA-022)
+- [ ] JWT signing mode checked and recorded in README
+
+### P2 Detection core (PRO-6)
+- [ ] `domain/detection.py` with RuleConfig, DR-001–DR-005, rule IDs, as_of
+- [ ] `domain/masking.py`
+- [ ] `scripts/make_sample.py` + labels.csv
+- [ ] Migration 0002 (rule_config, as_of)
+- [ ] Test suite incl. boundaries, parity, determinism, benchmark
+
+### P3 Ingestion, jobs and API (PRO-7)
+- [ ] Auth deps (JWKS/HS256), roles, rate limits
+- [ ] Parser (size cap, bank mapping, row-number errors, NULLs)
+- [ ] Repository, jobs with lease and recovery
+- [ ] Endpoints: uploads, analysis, employees, banks; audit writer
+- [ ] API tests
+
+### P4 Frontend core (PRO-8)
+- [ ] Scaffold, theme, login, route guard
+- [ ] Upload (correct template), uploads list, results, cases, case detail
+- [ ] Masked CSV export; lint + build pass
+
+### P5 Reviews and network graph (PRO-9)
+- [ ] Review endpoint + UI + history
+- [ ] Graph endpoint + React Flow on real data
+
+### P6 Payouts (PRO-10)
+- [ ] Preview, execute with guards, idempotency
+- [ ] Refresh/requery, webhook
+- [ ] Payout UI
+
+### P7 Deployment and CI (PRO-11)
+- [ ] Dockerfile, env examples
+- [ ] GitHub Actions (pytest, ruff, secret scan, lint, build)
+- [ ] DEPLOY.md, README; E2E on deployed stack
+
+## Next steps
+
+1. Answer Q-014 and close P1 (QA-021, QA-022).
+2. Founders answer Q-001, Q-004, Q-002, Q-003, Q-009, Q-006.
+3. Start P2 (PRO-6).
