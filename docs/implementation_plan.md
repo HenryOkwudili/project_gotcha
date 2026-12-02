@@ -95,7 +95,7 @@ Each phase lists tasks, dependencies and acceptance criteria. A phase is done wh
 ### P0 Documentation bootstrap (done 2026-12-02)
 
 - **Tasks:** analyse `reference/`; create `docs/` (BRD, requirements, plan, logs) and root `CLAUDE.md`.
-- **Acceptance:** all files in `docs/README.md` exist and cross-references resolve; `BRD.pdf` matches `BRD.md`.
+- **Acceptance:** all files in `docs/README.md` exist and cross-references resolve; `resource/BRD.pdf` matches `BRD.md`.
 
 ### P1 Foundation: repo skeleton, schema, backend shell (build step 1, PRO-5)
 

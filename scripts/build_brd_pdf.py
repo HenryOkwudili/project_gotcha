@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/BRD.pdf from docs/BRD.md.
+"""Build resource/BRD.pdf from docs/BRD.md.
 
 BRD.md is the source of truth; never edit the PDF by hand.
 
@@ -7,7 +7,7 @@ Needs: Python packages `markdown` and `pypdf`, and Google Chrome or Chromium 131
 (CSS page-margin boxes give the page numbers).
 
     pip install markdown pypdf
-    python3 scripts/build_brd_pdf.py            # writes docs/BRD.pdf
+    python3 scripts/build_brd_pdf.py            # writes resource/BRD.pdf
     CHROME=/path/to/chrome python3 scripts/build_brd_pdf.py
 
 Layout: cover page (title + document-control table from the top of BRD.md),
@@ -30,7 +30,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "BRD.md"
-OUT = ROOT / "docs" / "BRD.pdf"
+OUT = ROOT / "resource" / "BRD.pdf"
 
 CHROME_CANDIDATES = [
     os.environ.get("CHROME", ""),
@@ -234,6 +234,7 @@ def main():
         intro = body_md[: re.search(r"^## ", body_md, flags=re.M).start()].strip()
         first_line = plain(intro.splitlines()[0])[:60] if intro else plain(heads[0][1])
         pages = locate_pages(draft, heads, first_line)
+    OUT.parent.mkdir(exist_ok=True)
     render(chrome, build_html(title, cover_md, body_md, pages), OUT)
     n = len(PdfReader(str(OUT)).pages)
     print(f"wrote {OUT.relative_to(ROOT)} ({n} pages, {len(heads)} TOC entries)")

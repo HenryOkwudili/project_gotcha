@@ -162,7 +162,7 @@ Architecture-decision-record (ADR) style. One entry per decision; never delete a
 - **Decision:**
   - `docs/` holds requirements, plan, decisions, logs and progress, and `implementation_plan.md` supersedes the earlier plan file kept outside the repo.
   - `BRD.md` is the editable BRD.
-  - `BRD.pdf` is regenerated from it with `python3 scripts/build_brd_pdf.py`.
+  - `resource/BRD.pdf` is regenerated from it with `python3 scripts/build_brd_pdf.py`.
   - `requirements.csv` and the BRD tables must agree.
 
 ### DEC-016 Single tenant per deployment for the MVP

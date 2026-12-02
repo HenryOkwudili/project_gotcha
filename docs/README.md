@@ -16,7 +16,7 @@ This folder is the project's source of truth for what we are building, why, and 
 | File | Purpose | Update when |
 |---|---|---|
 | `BRD.md` | Business Requirements Document: problem, objectives, scope, personas, current state, requirements, rule catalogue, data, NFRs, reporting, assumptions, glossary, traceability. **Editable source.** | Scope, requirements or rules change |
-| `BRD.pdf` | Polished PDF generated from `BRD.md`. Never edit by hand. | After every `BRD.md` change: `python3 scripts/build_brd_pdf.py` |
+| `../resource/BRD.pdf` | Polished PDF generated from `BRD.md` (kept in `resource/` at the project root). Never edit by hand. | After every `BRD.md` change: `python3 scripts/build_brd_pdf.py` |
 | `requirements.csv` | One row per requirement (BR, FR, NFR, DATA) with acceptance criteria, priority, status, phase, owner and linked rules | A requirement is added, changed, started or done (update `Status`) |
 | `implementation_plan.md` | Architecture overview, stack, modules, phases P0–P9 with tasks and acceptance criteria, reuse strategy | Phase scope or order changes |
 | `progress.md` | Living status tracker and checklists | End of every working session |
