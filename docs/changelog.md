@@ -11,6 +11,9 @@ All notable changes to this project and its documentation. Format: [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+- GitHub Actions CI (`.github/workflows/ci.yml`): backend pytest (slow tests skipped) and ruff on Python 3.9 and 3.12, gitleaks secret scan, frontend lint and build once `frontend/` exists (NFR-014, NFR-018, PRO-45).
+
 ### Changed
 - `BRD.pdf` now lives at `resource/BRD.pdf`; `scripts/build_brd_pdf.py` writes it there.
 
