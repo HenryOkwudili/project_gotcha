@@ -41,6 +41,7 @@ jobs:
       - name: Lint (ruff)
         run: ruff check . && ruff format --check .
       - name: Test (pytest, slow tests skipped)
+        if: ${{ !cancelled() }}  # report test results even when lint fails
         run: pytest -m "not slow" -q
 
   secret-scan:
