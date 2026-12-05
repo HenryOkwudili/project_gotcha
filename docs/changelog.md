@@ -11,6 +11,9 @@ All notable changes to this project and its documentation. Format: [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+- `frontend/`: Next.js 16.5 / React 19 / Tailwind 4 app with shadcn config and ui components, dark theme tokens (muted text raised to 7.6:1 contrast), app shell with sidebar nav (Upload, Uploads, Cases, Network, Payouts), header, skip link, `aria-current` and visible focus; placeholder pages; no Supabase calls (NFR-016, PRO-33).
+
 ### Changed
 - `BRD.pdf` now lives at `resource/BRD.pdf`; `scripts/build_brd_pdf.py` writes it there.
 
