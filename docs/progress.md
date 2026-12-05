@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-05 by Claude (PRO-33 Next.js scaffold)
+**Last updated:** 2026-12-05 by Claude (PRO-34 magic-link login)
 **Overall status:** 🟡 P1 code committed, unverified; P2 next
 **Current phase:** P1 sign-off (run tests, apply migration), then P2 Detection core
 
@@ -70,7 +70,7 @@ Legend: ✅ done · 🟡 in progress · ⬜ not started · 🔴 blocked
 - [ ] API tests
 
 ### P4 Frontend core (PRO-8)
-- [ ] Scaffold, theme, login, route guard (scaffold + theme + shell done: PRO-33, QA-029; PR open. Login/guard: PRO-34)
+- [ ] Scaffold, theme, login, route guard (scaffold + theme + shell done: PRO-33, QA-029; PR open. Login/guard: PRO-34, QA-030; PR open, live magic-link test waits on PRO-20)
 - [ ] Upload (correct template), uploads list, results, cases, case detail
 - [ ] Masked CSV export; lint + build pass
 
